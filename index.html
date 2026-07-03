@@ -4,30 +4,32 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/style.css">
     <title>reading-companion</title>
   </head>
   <body>
     <div id="app">
-      <!-- Sidebar -->
-       <aside>
-        <!-- logo -->
-          <h1>Reading Companion</h1>
+      <aside class="sidebar">
+        <div class="logo-area">
+          <!-- png logo -->
+          <img src="/public/favicon.svg" alt="logo" class="logo">
+          <h2>Reading Companion</h2>
+        </div>
 
-          <!-- Navigation links -->
-          <nav>
-            <ul>
-              <li><a href="#">Dashboard</a></li>
-              <li><a href="#">Discover</a></li>
-              <li><a href="#">Library</a></li>
-            </ul>
-          </nav>
-       </aside>
+        <nav class="nav-area">
+          <ul>
+            <li><a href="#" id="dashboard-screen">Dashboard</a></li>
+            <li><a href="#" id="discover-screen">Discover</a></li>
+            <li><a href="#" id="library-screen">Library</a></li>
+          </ul>
+        </nav>
+      </aside>
 
-       <!-- Main Content -->
-       <main>
-        <h2 id="screen-title">Dashboard</h2>
-        <p>Welcome to the Reading Companion!</p>
-       </main>
+      <!-- Main Contents Area -->
+      <main id="content">
+        
+      </main>
+
 
     </div>
     <script type="module" src="/src/main.js"></script>
