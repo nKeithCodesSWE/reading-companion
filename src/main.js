@@ -11,13 +11,13 @@ let contentArea = document.getElementById('content');
 
 // Events
 dashboard.addEventListener('click', () => {
-    contentArea.textContent = 'welcome to the Dashboard'
+    contentArea.textContent = 'Welcome to the Dashboard'
 ;});
 
 discover.addEventListener('click', () => {
-    contentArea.textContent = 'welcome to the Discover'
+    contentArea.textContent = 'Welcome to the Discover'
 ;});
 
 library.addEventListener('click', () => {
-    contentArea.textContent = 'welcome to the Library'
+    contentArea.textContent = 'Welcome to the Library'
 ;});
