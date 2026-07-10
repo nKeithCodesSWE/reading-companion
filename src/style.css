@@ -123,9 +123,9 @@ body {
     background-color: #ffffff;
     border: 1px solid #E0E0E0;
     margin-top: auto;
-    margin-left: 10px;
-    margin-right: 10px;
-    margin-bottom: 10px;
+    margin-left: 15px;
+    margin-right: 15px;
+    margin-bottom: 15px;
     border-radius: 10px;
     padding: 10px;
 }
@@ -156,21 +156,21 @@ body {
 
 /* Dashboard CSS */
 #content {
-    border: 1px solid grey;
     flex: 1;
-    padding: 25px 180px;
+    padding: 25px 170px;
 }
 
 .dashboard-container {
-    border: 1px solid grey;
-    padding: 10px;
+    /* border: 1px solid rgba(128, 128, 128, 0.192); */
 }
 
 .top-dashboard {
-    border: 1px solid grey;
+    /* border: 1px solid grey; */
     display: flex;
     flex-direction: row;
-    gap: auto;
+    gap: 10px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.192);
+    padding: 20px;
 }
 
 .left-top-dashboard {
@@ -204,8 +204,52 @@ body {
 
 /* Right top side */
 .right-top-dashboard {
-    border: 1px solid grey;
-    max-width: 350px;
+    /* border: 1px solid grey; */
+    margin-left: auto;
+    min-width: 350px;
 }
 
+.status-container {
+    display: flex;
+    gap: 32px;
+    justify-content: flex-end;
+    align-items: flex-end;
+    margin-top: 30px;
+}
+
+
+.status-number {
+    font-family: Fraunces, sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.status-name {
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted-text-color);
+}
+
+/* Center Area of Dashboard */
+.center-dashboard-area {
+    border: 1px solid grey;
+    margin-top: 32px;
+}
+
+.progress-bar {
+  width: 80%;
+  background-color: #e0e0e0;
+  border-radius: 25px;
+  overflow: hidden; /* Keeps fill within the rounded track */
+}
+
+.progress {
+  height: 3px;
+  width: 60%; /* Change this percentage to adjust progress */
+  background-color: #4caf50;
+  border-radius: 25px;
+  transition: width 0.4s ease; /* Adds smooth loading motion */
+}
 
