@@ -105,11 +105,6 @@ body {
 }
 
 
-#content {
-    flex: 1;
-    padding: 20px;
-}
-
 #dashboard-screen:hover,
 #discover-screen:hover,
 #library-screen:hover {
@@ -158,3 +153,59 @@ body {
     color: var(--text-color);
     padding-left: 5px;
 }
+
+/* Dashboard CSS */
+#content {
+    border: 1px solid grey;
+    flex: 1;
+    padding: 25px 180px;
+}
+
+.dashboard-container {
+    border: 1px solid grey;
+    padding: 10px;
+}
+
+.top-dashboard {
+    border: 1px solid grey;
+    display: flex;
+    flex-direction: row;
+    gap: auto;
+}
+
+.left-top-dashboard {
+    /* border: 1px solid grey; */
+    flex-direction: column;
+    display: flex;
+    gap: 5px;
+    max-width: 350px;
+}
+
+.left-top-dashboard h3 {
+    font-family: Inter, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted-text-color);
+}
+
+.left-top-dashboard h2 {
+    font-family: Fraunces, sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.left-top-dashboard p {
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted-text-color);
+}
+
+/* Right top side */
+.right-top-dashboard {
+    border: 1px solid grey;
+    max-width: 350px;
+}
+
+
