@@ -16,7 +16,7 @@ dashboard.addEventListener('click', () => {
     state.currentScreen = 'dashboard';
 
     // update the current screen based of the state of the specific screen
-    if (state.current === 'dashboard') {
+    if (state.currentScreen === 'dashboard') {
         contentArea.textContent = 'Welcome to the Dashboard'
     }
 });
@@ -24,7 +24,7 @@ dashboard.addEventListener('click', () => {
 discover.addEventListener('click', () => {
     // Load in the discover screen from the discover.js file module (i think, correct me later if im wrong, still learning about modules and imports)
     state.currentScreen = 'discover';
-    if (state.current === 'discover') {
+    if (state.currentScreen === 'discover') {
         contentArea.textContent = 'Welcome to the Discover'
     }
 });
@@ -32,7 +32,7 @@ discover.addEventListener('click', () => {
 
 library.addEventListener('click', () => {
     state.currentScreen = 'library';
-    if (state.current === 'library') {
+    if (state.currentScreen === 'library') {
         contentArea.textContent = 'Welcome to the Library'
     }
 });
