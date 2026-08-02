@@ -231,7 +231,6 @@ body {
 
 /* Center Area of Dashboard */
 .center-dashboard-area {
-  /* border: 1px solid grey; */
   margin-top: 32px;
   padding: 5px;
   display: flex;
@@ -239,23 +238,20 @@ body {
 }
 
 .continue-reading-card {
-  /* Must be flexible depending on dynamic card */
-  border: 1px solid grey;
   display: flex;
-  flex-direction: row;
+  align-items: stretch;
+  gap: 20px;
   padding: 20px;
-  height: 260px;
-  justify-content: flex-start;
-  gap: 10px;
-  border-radius: 10px;
-  background-color: #fffbfb;
+  min-height: 260px;
+  border: 1px solid #d9d9d9;
+  border-radius: 16px;
+  background-color: #fffdfb;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
 }
 
 .book-image img {
-  width: 100%;
-  height: 100%;
-  max-width: 140px;
-  max-height: 260px;
+  width: 140px;
+  height: 220px;
   object-fit: cover;
   border-radius: 10px;
   border: 1px solid #e0e0e0;
@@ -263,25 +259,107 @@ body {
 
 .book-details {
   display: flex;
+  flex-grow: 0.5;
   flex-direction: column;
-  justify-content: center;
-  padding: 15px;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
+  /* justify-content: center; */
+  gap: 10px;
 }
 
-.progress-bar {
+.eyebrow {
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--muted-text-color);
+  text-transform: uppercase;
+}
+
+.book-details h2 {
+  font-family: Fraunces, sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.meta {
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  color: var(--muted-text-color);
+}
+
+.meta span {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.percent-label {
+  font-weight: 600;
+}
+
+.reading-progress {
   width: 100%;
-  height: 3px;
-  background-color: #e0e0e0;
-  border-radius: 25px;
-  overflow: hidden; /* Keeps fill within the rounded track */
+  height: 8px;
+  appearance: none;
 }
 
-.progress {
-  height: 3px;
-  width: 60%; /* Change this percentage to adjust progress */
-  background-color: #4caf50;
+.reading-progress::-webkit-progress-bar {
+  background: #e0e0e0;
   border-radius: 25px;
-  transition: width 0.4s ease; /* Adds smooth loading motion */
+}
+
+.reading-progress::-webkit-progress-value {
+  background: #4caf50;
+  border-radius: 25px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.continue-btn,
+.reflection-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.continue-btn {
+  border: none;
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.continue-btn img,
+.reflection-btn img {
+  width: 16px;
+  height: 16px;
+}
+
+.reflection-btn {
+  border: 1px solid #cbd5e1;
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+.divider {
+  border: 1px solid #e0e0e0;
+  margin: 30px 0;
 }

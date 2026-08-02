@@ -125,42 +125,41 @@
 
           <div class="center-dashboard-area">
             <div class="continue-reading-card">
-              <!-- Book image area -->
               <div class="book-image">
                 <img
                   src="src/assets/placeholder-book-cover.jpg"
-                  alt="book cover"
+                  alt="Project Hail Mary cover"
                 />
               </div>
-              <!-- Book details area -->
+
               <div class="book-details">
-                <h3>CONTINUE READING</h3>
-                <h2>Book Title</h2>
-                <span>by</span><span> Author Name</span> <span>•</span
-                ><span>Genre</span>
+                <p class="eyebrow">CONTINUE READING</p>
+                <h2>Project Hail Mary</h2>
+                <p class="meta">by <span>Andy Weir</span> • Science Fiction</p>
 
-                <!-- This progress bar is a temporary placeholder, later will be made properly with JavasScript and HTML tages -->
-                <!-- This will be made dynamic later using book api content via javascript -->
-                <p>
-                  Page <span class="current-page">68</span> of
-                  <span class="last-page">256</span>
-                </p>
+                <div class="progress-row">
+                  <span>
+                    Page <strong class="current-page">68</strong> of
+                    <strong class="last-page">256</strong>
+                  </span>
+                  <span class="percent-label">26%</span>
+                </div>
 
-              <!-- progress bar via page count in percentage -->
-              <div class="progress-bar">
-                <div class="progress"></div>
+                <progress id="reading-progress" class="reading-progress" value="68" max="256"></progress>
+
+                <div class="actions">
+                  <button class="continue-btn">
+                    Continue
+                    <span class="button-icon">
+                      <img src="src/assets/arrow-right.png" alt="arrow-right image" />
+                    </span>
+                  </button>
+                  <button class="reflection-btn">
+                    <img src="src/assets/notebook-pen.png" alt="notebook pen image" />
+                    Reflect on it
+                  </button>
+                </div>
               </div>
-              <div class="progress-percentage">
-                <span class="percentage">26%</span>
-              </div>
-              <!-- Card button area -->
-              <div class="buttons-container">
-                <!-- Continue Reading button -->
-                <button class="continue-btn">Continue <span><img src="src/assets/arrow-right.png" alt="arrow-right image"></span></button>
-                <button class="reflection-btn"><img src="src/assets/notebook-pen.png" alt="notebook pen image"> Reflect on it</button>
-                <!-- Reflection button -->
-              </div>
-              </div>   
             </div>
 
             <div class="divider"></div>
