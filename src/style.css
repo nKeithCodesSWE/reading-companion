@@ -19,12 +19,16 @@
 
 body {
   background-color: #fcfcf5;
+  height: 100vh;
+  overflow: hidden;
 }
 
 /* App Shell */
 #app {
   display: flex;
   flex-direction: row;
+  height: 100vh;
+  overflow: hidden;
 }
 
 /* Sidebar */
@@ -34,6 +38,9 @@ body {
   flex-direction: column;
   width: 250px;
   height: 100vh;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
 }
 
 .logo-area img {
@@ -154,12 +161,13 @@ body {
 
 /* Dashboard CSS */
 #content {
-  flex: 1;
+  flex: 1 1 auto;
   padding: 25px 170px;
-}
-
-.dashboard-container {
-  /* border: 1px solid rgba(128, 128, 128, 0.192); */
+  max-width: 100%;
+  margin: 0 auto;
+  height: 100vh;
+  overflow-y: auto;
+  min-width: 0;
 }
 
 .top-dashboard {
@@ -362,4 +370,108 @@ body {
 .divider {
   border: 1px solid #e0e0e0;
   margin: 30px 0;
+}
+
+/* Library Shelf */
+
+.heading-area-shelf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.heading-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.heading-text p {
+  font-family: Inter, sans-serif;
+  color: var(--muted-text-color);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.heading-text h2 {
+  font-family: Fraunces, sans-serif;
+  color: var(--text-color);
+  font-size: 22px;
+  font-weight: 450;
+}
+
+.shelf-link {
+  padding-right: 10px;
+}
+
+.shelf-link li {
+  list-style: none;
+  text-decoration: none;
+}
+
+.shelf-link a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-text-color);
+  cursor: pointer;
+}
+
+.shelf-link a:hover {
+  color: var(--accent-color);
+  /* tiny hover lift animation */
+}
+
+.shelf-link img {
+  width: 13px;
+  height: 13px;
+}
+
+.shelf-container {
+  /* border: 1px solid #e0e0e0; remove later after styling */
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  gap: 30px;
+  padding-bottom: 10px;
+  max-width: auto;
+  /* Grid styling will happen here, ai will teach me */
+}
+
+.book-card {
+  width: 150px;
+}
+
+.book-card img {
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.book-card h2 {
+  margin-top: 5px;
+  font-family: Fraunces, sans-serif;
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.author {
+  margin-top: 5px;
+  font-family: Inter, sans-serif;
+  color: var(--muted-text-color);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.shelf-book-status {
+  font-family: Inter, sans-serif;
+  margin-top: 5px;
+  font-size: 10px;
 }
