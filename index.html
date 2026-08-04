@@ -199,22 +199,26 @@
           <!-- Dashboard Reflections Area -->
            <div class="dashboard-reflections">
             <div class="heading-area-reflections">
-              <h1>JOURNAL</h1>
-              <p>Recent reflections</p>
-              <li><a href="#" > <!--magnifying glass icon --> Find a book</a></li>
+              <div class="reflections-heading-text">
+                <p>JOURNAL</p>
+                <h2>Recent reflections</h2>
+              </div>
+              <li><a href="#" > <img src="src/assets/search.png"> Find a book</a></li>
             </div>
 
             <div class="reflections-container">
               <!-- reflections will be dynamically added here -->
-               <div class="date">JUL 1</div>
-               <div class="reflection-snippet-1">
-                <h1>Title of reflection <!--based of the reflection title user gives when making a reflection --></h1>
-                <p>Snippet of reflection <!--based of the reflection content user gives when making a reflection --></p>
-                <div>from <span class="book-title">Book Title</span> <!--tiny dot separator --> <span>•</span> <span class="reflection-time">10m ago</span></div>
-               </div>
-
+              <div class="reflections-date">JUL 1</div>
+                <div class="reflection-snippet-1">
+                  <h1 class="reflection-title">Kindness as science</h1>
+                  <p class="reflection-content">Grace as a working hypothesis. The books keeps insisting that curiosity is a kind of care; and I keep believing it.</p>
+                  <div class="book-info">
+                    from <span class="book-title-reflec">Project Hail Mary</span><span>•</span> <span class="reflection-time">10m ago</span>
+                  </div>
+                </div>
                <!-- more snippets will be added here dynamically as user adds reflections -->
             </div>
+            <div class="reflection-dividers hidden"></div>
           </div>
         </div>
       </main>
