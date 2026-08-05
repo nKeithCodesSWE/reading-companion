@@ -13,6 +13,11 @@ let state = {
 };
 
 // Events
+document.body.addEventListener("load", (event) => {
+  e.preventDefault();
+  contentArea.innerHTML = Dashboard();
+});
+
 dashboard.addEventListener("click", () => {
   state.currentScreen = "dashboard";
   contentArea.innerHTML = Dashboard();
