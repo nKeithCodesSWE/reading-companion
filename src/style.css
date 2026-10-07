@@ -595,3 +595,40 @@ body {
 }
 
 /* NOTE: Recent reflections might need some sort of algorithim thingy which i dont know how to do, to make sure it shows you reflections in the last 30 days and only top most recent on those 30 days, just because we dont want a junky recent reflections section, we can later add on a "more reflections" link to take us to the dedicated reflections screen. Later issue */
+
+.discover-meta {
+  font-family: Inter, sans-serif;
+  font-size: 10px;
+  color: var(--muted-text-color);
+  margin-bottom: 5px;
+  letter-spacing: 0.06em;
+  font-weight: 450;
+}
+
+.discover-top h1 {
+  font-family: Fraunces, sans-serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--text-color);
+  margin-bottom: 3px;
+}
+
+.discover-subheading {
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted-text-color);
+  margin-bottom: 25px;
+}
+
+/* Search Bar CSS */
+.search-bar {
+  position: relative;
+  border: 2px solid #e0e0e0;
+  max-width: fit-content;
+  border-radius: 10px;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+}
