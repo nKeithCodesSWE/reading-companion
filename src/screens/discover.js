@@ -1,6 +1,6 @@
 import { getSavedBooks, setSavedBooks } from "../bookStorage.js";
 
-const sampleBooks = [
+export const sampleBooks = [
   {
     id: 1,
     title: "The Night Circus",

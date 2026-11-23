@@ -1,7 +1,7 @@
 // Sidebar Navigation
 import { Dashboard } from "./screens/dashboard.js";
 import { Discover, initializeDiscover } from "./screens/discover.js";
-import { Library } from "./screens/library.js";
+import { initializeLibrary, Library } from "./screens/library.js";
 
 // Get DOM elements
 let dashboard = document.getElementById("dashboard-screen");
@@ -20,6 +20,12 @@ function showDiscover() {
   initializeDiscover();
 }
 
+function showLibrary() {
+  state.currentScreen = "library";
+  contentArea.innerHTML = Library();
+  initializeLibrary();
+}
+
 dashboard.addEventListener("click", () => {
   state.currentScreen = "dashboard";
   contentArea.innerHTML = Dashboard();
@@ -30,8 +36,7 @@ discover.addEventListener("click", () => {
 });
 
 library.addEventListener("click", () => {
-  state.currentScreen = "library";
-  contentArea.innerHTML = Library();
+  showLibrary();
 });
 
 showDiscover();
