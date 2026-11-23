@@ -1,3 +1,5 @@
+import { getSavedBooks, setSavedBooks } from "../bookStorage.js";
+
 const sampleBooks = [
   {
     id: 1,
@@ -83,19 +85,29 @@ const suggestedGenres = [
 ];
 
 function createBookCards(books) {
+  const savedBookIds = getSavedBooks().map((book) => book.id);
+
   return books
-    .map(
-      (book) => `
+    .map((book) => {
+      const isSaved = savedBookIds.includes(book.id);
+
+      return `
         <article class="discover-book-card" id="book-${book.id}">
           <img src="${book.cover}" alt="Cover of ${book.title}" />
           <div class="discover-book-info">
             <h3>${book.title}</h3>
             <p class="discover-book-author">${book.author}</p>
             <p class="discover-book-description">${book.description}</p>
+            <button
+              class="save-book-button${isSaved ? " saved" : ""}"
+              type="button"
+              data-book-id="${book.id}"
+              aria-pressed="${isSaved}"
+            >${isSaved ? "Remove" : "Save Book"}</button>
           </div>
         </article>
-      `,
-    )
+      `;
+    })
     .join("");
 }
 
@@ -136,6 +148,7 @@ export function Discover() {
         <span>Try</span>
         ${createGenreButtons()}
       </div>
+      <p class="saved-book-message" id="savedBookMessage" aria-live="polite"></p>
 
       <div id="initialDiscoverContent">
         <section class="continue-reading-section">
@@ -187,6 +200,8 @@ export function initializeDiscover() {
   const resultsSection = document.getElementById("searchResults");
   const resultsHeading = document.getElementById("searchResultsHeading");
   const resultsBooks = document.getElementById("searchResultsBooks");
+  const savedBookMessage = document.getElementById("savedBookMessage");
+  const discoverPage = document.querySelector(".discover-screen");
   const genreButtons = document.querySelectorAll(".genre-button");
 
   function searchBooks(searchTerm) {
@@ -226,5 +241,36 @@ export function initializeDiscover() {
       searchInput.value = button.dataset.genre;
       searchBooks(searchInput.value);
     });
+  });
+
+  discoverPage.addEventListener("click", (event) => {
+    const saveButton = event.target.closest(".save-book-button");
+    if (!saveButton) {
+      return;
+    }
+
+    const bookId = Number(saveButton.dataset.bookId);
+    const bookToSave = sampleBooks.find((book) => book.id === bookId);
+    const savedBooks = getSavedBooks();
+    const isSaved = savedBooks.some((book) => book.id === bookId);
+
+    if (isSaved) {
+      setSavedBooks(savedBooks.filter((book) => book.id !== bookId));
+      savedBookMessage.textContent = "Book removed from your library.";
+    } else {
+      // Save the book details with its first reading status for the Library.
+      savedBooks.push({ ...bookToSave, status: "To Be Read" });
+      setSavedBooks(savedBooks);
+      savedBookMessage.textContent = `${bookToSave.title} saved to your library.`;
+    }
+
+    document
+      .querySelectorAll(`.save-book-button[data-book-id="${bookId}"]`)
+      .forEach((button) => {
+        const nowSaved = !isSaved;
+        button.textContent = nowSaved ? "Remove" : "Save Book";
+        button.classList.toggle("saved", nowSaved);
+        button.setAttribute("aria-pressed", String(nowSaved));
+      });
   });
 }
