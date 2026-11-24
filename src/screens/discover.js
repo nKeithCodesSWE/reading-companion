@@ -93,11 +93,15 @@ function createBookCards(books) {
 
       return `
         <article class="discover-book-card" id="book-${book.id}">
-          <img src="${book.cover}" alt="Cover of ${book.title}" />
-          <div class="discover-book-info">
-            <h3>${book.title}</h3>
-            <p class="discover-book-author">${book.author}</p>
-            <p class="discover-book-description">${book.description}</p>
+          <a class="book-detail-link" href="#" data-book-id="${book.id}">
+            <img src="${book.cover}" alt="Cover of ${book.title}" />
+            <div class="discover-book-info">
+              <h3>${book.title}</h3>
+              <p class="discover-book-author">${book.author}</p>
+              <p class="discover-book-description">${book.description}</p>
+            </div>
+          </a>
+          <div class="discover-book-actions">
             <button
               class="save-book-button${isSaved ? " saved" : ""}"
               type="button"
@@ -244,6 +248,17 @@ export function initializeDiscover() {
   });
 
   discoverPage.addEventListener("click", (event) => {
+    const detailLink = event.target.closest(".book-detail-link");
+    if (detailLink) {
+      event.preventDefault();
+      document.dispatchEvent(
+        new CustomEvent("open-book-detail", {
+          detail: { bookId: Number(detailLink.dataset.bookId) },
+        }),
+      );
+      return;
+    }
+
     const saveButton = event.target.closest(".save-book-button");
     if (!saveButton) {
       return;

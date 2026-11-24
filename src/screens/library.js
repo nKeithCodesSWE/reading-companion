@@ -12,10 +12,12 @@ function createBookCard(book) {
     .join("");
 
   return `
-    <article class="library-book-card">
-      <img src="${book.cover}" alt="Cover of ${book.title}" />
-      <h3>${book.title}</h3>
-      <p class="library-book-author">${book.author}</p>
+    <article class="library-book-card" data-book-id="${book.id}">
+      <a class="book-detail-link" href="#" data-book-id="${book.id}">
+        <img src="${book.cover}" alt="Cover of ${book.title}" />
+        <h3>${book.title}</h3>
+        <p class="library-book-author">${book.author}</p>
+      </a>
       <label class="library-status-label">
         Reading status
         <select class="library-status-select" data-book-id="${book.id}">
@@ -110,6 +112,17 @@ export function initializeLibrary() {
   });
 
   libraryScreen.addEventListener("click", (event) => {
+    const detailLink = event.target.closest(".book-detail-link");
+    if (detailLink) {
+      event.preventDefault();
+      document.dispatchEvent(
+        new CustomEvent("open-book-detail", {
+          detail: { bookId: Number(detailLink.dataset.bookId) },
+        }),
+      );
+      return;
+    }
+
     const removeButton = event.target.closest(".remove-library-book");
     if (removeButton) {
       const bookId = Number(removeButton.dataset.bookId);
