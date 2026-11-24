@@ -1,111 +1,37 @@
 import { getSavedBooks, setSavedBooks } from "../bookStorage.js";
+import { getBookCover, searchOpenLibrary } from "../bookApi.js";
 
-export const sampleBooks = [
-  {
-    id: 1,
-    title: "The Night Circus",
-    author: "Erin Morgenstern",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "Two young magicians compete in a mysterious circus that appears only at night.",
-    genre: "Fantasy",
-  },
-  {
-    id: 2,
-    title: "Six of Crows",
-    author: "Leigh Bardugo",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "A clever crew takes on an impossible heist in a lively fantasy city.",
-    genre: "Fantasy",
-  },
-  {
-    id: 3,
-    title: "The Song of Achilles",
-    author: "Madeline Miller",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "A retelling of the friendship and love between Achilles and Patroclus.",
-    genre: "Historical",
-  },
-  {
-    id: 4,
-    title: "We Were Liars",
-    author: "E. Lockhart",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "A girl returns to her family's island and tries to uncover what happened.",
-    genre: "Young Adult",
-  },
-  {
-    id: 5,
-    title: "The Book Thief",
-    author: "Markus Zusak",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "A young girl discovers the power of words in wartime Germany.",
-    genre: "Historical",
-  },
-  {
-    id: 6,
-    title: "Project Hail Mary",
-    author: "Andy Weir",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "An astronaut wakes up alone in space with a mission to save humanity.",
-    genre: "Science Fiction",
-  },
-  {
-    id: 7,
-    title: "The Thursday Murder Club",
-    author: "Richard Osman",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "Four friends in a retirement village investigate a local murder.",
-    genre: "Mystery",
-  },
-  {
-    id: 8,
-    title: "Tomorrow, and Tomorrow, and Tomorrow",
-    author: "Gabrielle Zevin",
-    cover: "src/assets/placeholder-book-cover.jpg",
-    description:
-      "Two friends build video games and navigate a lifelong creative partnership.",
-    genre: "Contemporary",
-  },
-];
-
-const suggestedGenres = [
-  "Fantasy",
-  "Mystery",
-  "Science Fiction",
-  "Contemporary",
-  "Historical",
-  "Young Adult",
-];
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function createBookCards(books) {
-  const savedBookIds = getSavedBooks().map((book) => book.id);
+  const savedBookIds = getSavedBooks().map((book) => String(book.id));
 
   return books
     .map((book) => {
-      const isSaved = savedBookIds.includes(book.id);
+      const isSaved = savedBookIds.includes(String(book.id));
 
       return `
-        <article class="discover-book-card" id="book-${book.id}">
-          <a class="book-detail-link" href="#" data-book-id="${book.id}">
-            <img src="${book.cover}" alt="Cover of ${book.title}" />
+        <article class="discover-book-card">
+          <a class="book-detail-link" href="#" data-book-id="${escapeHtml(book.id)}">
+            <img class="book-cover-image" src="${escapeHtml(getBookCover(book))}" alt="Cover of ${escapeHtml(book.title)}" />
             <div class="discover-book-info">
-              <h3>${book.title}</h3>
-              <p class="discover-book-author">${book.author}</p>
-              <p class="discover-book-description">${book.description}</p>
+              <h3>${escapeHtml(book.title)}</h3>
+              <p class="discover-book-author">${escapeHtml(book.author)}</p>
+              <p class="discover-book-description">${escapeHtml(book.description)}</p>
             </div>
           </a>
           <div class="discover-book-actions">
             <button
               class="save-book-button${isSaved ? " saved" : ""}"
               type="button"
-              data-book-id="${book.id}"
+              data-book-id="${escapeHtml(book.id)}"
               aria-pressed="${isSaved}"
             >${isSaved ? "Remove" : "Save Book"}</button>
           </div>
@@ -115,25 +41,14 @@ function createBookCards(books) {
     .join("");
 }
 
-function createGenreButtons() {
-  return suggestedGenres
-    .map(
-      (genre) =>
-        `<button class="genre-button" type="button" data-genre="${genre}">${genre}</button>`,
-    )
-    .join("");
-}
-
 export function Discover() {
-  const continueReadingBook = sampleBooks.find((book) => book.id === 6);
-
   return `
     <div class="discover-screen">
       <section class="discover-top">
         <p class="discover-meta">DISCOVER</p>
         <h1>Find your next read</h1>
         <p class="discover-subheading">
-          Search a curated library by title, author or theme.
+          Search Open Library by book title or author.
         </p>
       </section>
 
@@ -148,42 +63,18 @@ export function Discover() {
         <button class="btn search-btn" type="submit">Search</button>
       </form>
 
-      <div class="recommendations">
-        <span>Try</span>
-        ${createGenreButtons()}
-      </div>
       <p class="saved-book-message" id="savedBookMessage" aria-live="polite"></p>
 
-      <div id="initialDiscoverContent">
-        <section class="continue-reading-section">
-          <p class="discover-meta">PICK UP WHERE YOU LEFT</p>
-          <h2 class="discover-section-title">Continue reading</h2>
-          <article class="continue-reading-book">
-            <img
-              src="${continueReadingBook.cover}"
-              alt="Cover of ${continueReadingBook.title}"
-            />
-            <div>
-              <h3>${continueReadingBook.title}</h3>
-              <p class="discover-book-author">${continueReadingBook.author}</p>
-              <p class="continue-reading-progress">30% · resume reading</p>
-            </div>
-          </article>
-        </section>
-
-        <section class="curated-books-section">
-          <div class="discover-section-heading">
-            <div>
-              <p class="discover-meta">CURATED</p>
-              <h2 class="discover-section-title">Books to browse</h2>
-            </div>
-            <p class="book-count">${sampleBooks.length} in the library</p>
+      <section id="initialDiscoverContent" class="curated-books-section">
+        <div class="discover-section-heading">
+          <div>
+            <p class="discover-meta">OPEN LIBRARY</p>
+            <h2 class="discover-section-title">Books to browse</h2>
           </div>
-          <div class="discover-book-grid">
-            ${createBookCards(sampleBooks)}
-          </div>
-        </section>
-      </div>
+        </div>
+        <p id="featuredBooksMessage" class="discover-subheading">Loading books...</p>
+        <div id="featuredBooks" class="discover-book-grid"></div>
+      </section>
 
       <section
         class="discover-results hidden"
@@ -205,10 +96,14 @@ export function initializeDiscover() {
   const resultsHeading = document.getElementById("searchResultsHeading");
   const resultsBooks = document.getElementById("searchResultsBooks");
   const savedBookMessage = document.getElementById("savedBookMessage");
+  const featuredBooks = document.getElementById("featuredBooks");
+  const featuredBooksMessage = document.getElementById("featuredBooksMessage");
   const discoverPage = document.querySelector(".discover-screen");
-  const genreButtons = document.querySelectorAll(".genre-button");
+  const booksById = new Map();
+  let searchNumber = 0;
+  let featuredNumber = 0;
 
-  function searchBooks(searchTerm) {
+  async function loadBooks(searchTerm, showSearchResults = true) {
     const normalizedTerm = searchTerm.trim().toLowerCase();
 
     if (!normalizedTerm) {
@@ -217,22 +112,58 @@ export function initializeDiscover() {
       return;
     }
 
-    // Later, replace this sample-data search with a request to the book API.
-    const matchingBooks = sampleBooks.filter((book) => {
-      return (
-        book.title.toLowerCase().includes(normalizedTerm) ||
-        book.author.toLowerCase().includes(normalizedTerm) ||
-        book.genre.toLowerCase().includes(normalizedTerm)
-      );
-    });
+    const currentSearch = showSearchResults
+      ? ++searchNumber
+      : ++featuredNumber;
+    if (showSearchResults) {
+      initialContent.classList.add("hidden");
+      resultsSection.classList.remove("hidden");
+      resultsHeading.textContent = "Searching Open Library...";
+      resultsBooks.innerHTML = "";
+    } else {
+      featuredBooksMessage.textContent = "Loading books...";
+    }
 
-    initialContent.classList.add("hidden");
-    resultsSection.classList.remove("hidden");
-    resultsHeading.textContent =
-      matchingBooks.length > 0
-        ? `Books matching "${searchTerm.trim()}"`
-        : `No books found for "${searchTerm.trim()}"`;
-    resultsBooks.innerHTML = createBookCards(matchingBooks);
+    try {
+      const matchingBooks = await searchOpenLibrary(normalizedTerm);
+      if (
+        currentSearch !== (showSearchResults ? searchNumber : featuredNumber)
+      ) {
+        return;
+      }
+
+      matchingBooks.forEach((book) => booksById.set(String(book.id), book));
+      if (showSearchResults) {
+        resultsHeading.textContent =
+          matchingBooks.length > 0
+            ? `Books matching "${searchTerm.trim()}"`
+            : `No books found for "${searchTerm.trim()}"`;
+        resultsBooks.innerHTML = createBookCards(matchingBooks);
+      } else {
+        featuredBooksMessage.textContent = "";
+        featuredBooks.innerHTML = createBookCards(matchingBooks);
+      }
+    } catch (error) {
+      if (
+        currentSearch !== (showSearchResults ? searchNumber : featuredNumber)
+      ) {
+        return;
+      }
+      if (showSearchResults) {
+        resultsHeading.textContent = error.message;
+      } else {
+        featuredBooksMessage.textContent = error.message;
+      }
+    }
+  }
+
+  function searchBooks(searchTerm) {
+    if (!searchTerm.trim()) {
+      initialContent.classList.remove("hidden");
+      resultsSection.classList.add("hidden");
+      return;
+    }
+    loadBooks(searchTerm);
   }
 
   searchForm.addEventListener("submit", (event) => {
@@ -240,20 +171,16 @@ export function initializeDiscover() {
     searchBooks(searchInput.value);
   });
 
-  genreButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      searchInput.value = button.dataset.genre;
-      searchBooks(searchInput.value);
-    });
-  });
+  loadBooks("fiction", false);
 
   discoverPage.addEventListener("click", (event) => {
     const detailLink = event.target.closest(".book-detail-link");
     if (detailLink) {
       event.preventDefault();
+      const book = booksById.get(detailLink.dataset.bookId);
       document.dispatchEvent(
         new CustomEvent("open-book-detail", {
-          detail: { bookId: Number(detailLink.dataset.bookId) },
+          detail: { book },
         }),
       );
       return;
@@ -264,23 +191,31 @@ export function initializeDiscover() {
       return;
     }
 
-    const bookId = Number(saveButton.dataset.bookId);
-    const bookToSave = sampleBooks.find((book) => book.id === bookId);
+    const bookId = saveButton.dataset.bookId;
+    const bookToSave = booksById.get(bookId);
+    if (!bookToSave) {
+      savedBookMessage.textContent = "Could not find that book. Search again.";
+      return;
+    }
+
     const savedBooks = getSavedBooks();
-    const isSaved = savedBooks.some((book) => book.id === bookId);
+    const isSaved = savedBooks.some(
+      (book) => String(book.id) === String(bookId),
+    );
 
     if (isSaved) {
-      setSavedBooks(savedBooks.filter((book) => book.id !== bookId));
+      setSavedBooks(
+        savedBooks.filter((book) => String(book.id) !== String(bookId)),
+      );
       savedBookMessage.textContent = "Book removed from your library.";
     } else {
-      // Save the book details with its first reading status for the Library.
       savedBooks.push({ ...bookToSave, status: "To Be Read" });
       setSavedBooks(savedBooks);
       savedBookMessage.textContent = `${bookToSave.title} saved to your library.`;
     }
 
-    document
-      .querySelectorAll(`.save-book-button[data-book-id="${bookId}"]`)
+    Array.from(document.querySelectorAll(".save-book-button"))
+      .filter((button) => button.dataset.bookId === String(bookId))
       .forEach((button) => {
         const nowSaved = !isSaved;
         button.textContent = nowSaved ? "Remove" : "Save Book";

@@ -1,6 +1,16 @@
 import { getSavedBooks, setSavedBooks } from "../bookStorage.js";
+import { getBookCover } from "../bookApi.js";
 
 const readingStatuses = ["To Be Read", "Reading", "Completed"];
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function createBookCard(book) {
   const currentStatus = book.status || "To Be Read";
@@ -12,22 +22,22 @@ function createBookCard(book) {
     .join("");
 
   return `
-    <article class="library-book-card" data-book-id="${book.id}">
-      <a class="book-detail-link" href="#" data-book-id="${book.id}">
-        <img src="${book.cover}" alt="Cover of ${book.title}" />
-        <h3>${book.title}</h3>
-        <p class="library-book-author">${book.author}</p>
+    <article class="library-book-card" data-book-id="${escapeHtml(book.id)}">
+      <a class="book-detail-link" href="#" data-book-id="${escapeHtml(book.id)}">
+        <img class="book-cover-image" src="${escapeHtml(getBookCover(book))}" alt="Cover of ${escapeHtml(book.title)}" />
+        <h3>${escapeHtml(book.title)}</h3>
+        <p class="library-book-author">${escapeHtml(book.author)}</p>
       </a>
       <label class="library-status-label">
         Reading status
-        <select class="library-status-select" data-book-id="${book.id}">
+        <select class="library-status-select" data-book-id="${escapeHtml(book.id)}">
           ${statusOptions}
         </select>
       </label>
       <button
         class="remove-library-book"
         type="button"
-        data-book-id="${book.id}"
+        data-book-id="${escapeHtml(book.id)}"
       >Remove</button>
     </article>
   `;
@@ -101,9 +111,11 @@ export function initializeLibrary() {
       return;
     }
 
-    const bookId = Number(statusSelect.dataset.bookId);
+    const bookId = statusSelect.dataset.bookId;
     const savedBooks = getSavedBooks().map((book) =>
-      book.id === bookId ? { ...book, status: statusSelect.value } : book,
+      String(book.id) === bookId
+        ? { ...book, status: statusSelect.value }
+        : book,
     );
 
     // Keep the new reading status in the shared localStorage collection.
@@ -117,7 +129,7 @@ export function initializeLibrary() {
       event.preventDefault();
       document.dispatchEvent(
         new CustomEvent("open-book-detail", {
-          detail: { bookId: Number(detailLink.dataset.bookId) },
+          detail: { bookId: detailLink.dataset.bookId },
         }),
       );
       return;
@@ -125,8 +137,10 @@ export function initializeLibrary() {
 
     const removeButton = event.target.closest(".remove-library-book");
     if (removeButton) {
-      const bookId = Number(removeButton.dataset.bookId);
-      const savedBooks = getSavedBooks().filter((book) => book.id !== bookId);
+      const bookId = removeButton.dataset.bookId;
+      const savedBooks = getSavedBooks().filter(
+        (book) => String(book.id) !== bookId,
+      );
       setSavedBooks(savedBooks);
       libraryScreen.innerHTML = createLibraryContent();
       return;

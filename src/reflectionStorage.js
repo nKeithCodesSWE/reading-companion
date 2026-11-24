@@ -1,20 +1,22 @@
 const reflectionsKey = "readingCompanionReflections";
 
 export function getBookReflections(bookId) {
-  const savedReflections = localStorage.getItem(reflectionsKey);
-  const reflections = savedReflections ? JSON.parse(savedReflections) : [];
-
-  return reflections.filter(
-    (reflection) => reflection.bookId === Number(bookId),
+  return getAllReflections().filter(
+    (reflection) => String(reflection.bookId) === String(bookId),
   );
 }
 
-export function saveBookReflection(reflection) {
+export function getAllReflections() {
   const savedReflections = localStorage.getItem(reflectionsKey);
-  const reflections = savedReflections ? JSON.parse(savedReflections) : [];
+  return savedReflections ? JSON.parse(savedReflections) : [];
+}
+
+export function saveBookReflection(reflection) {
+  const reflections = getAllReflections();
   const existingIndex = reflections.findIndex(
     (item) =>
-      item.bookId === reflection.bookId && item.id === reflection.id,
+      String(item.bookId) === String(reflection.bookId) &&
+      String(item.id) === String(reflection.id),
   );
 
   if (existingIndex === -1) {
@@ -23,5 +25,14 @@ export function saveBookReflection(reflection) {
     reflections[existingIndex] = reflection;
   }
 
+  localStorage.setItem(reflectionsKey, JSON.stringify(reflections));
+}
+
+export function deleteBookReflection(bookId, reflectionId) {
+  const reflections = getAllReflections().filter(
+    (item) =>
+      String(item.bookId) !== String(bookId) ||
+      String(item.id) !== String(reflectionId),
+  );
   localStorage.setItem(reflectionsKey, JSON.stringify(reflections));
 }

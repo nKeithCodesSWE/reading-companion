@@ -1,8 +1,9 @@
 // Sidebar Navigation
-import { Dashboard } from "./screens/dashboard.js";
+import { Dashboard, initializeDashboard } from "./screens/dashboard.js";
 import { BookDetail, initializeBookDetail } from "./screens/bookDetail.js";
 import { Discover, initializeDiscover } from "./screens/discover.js";
 import { initializeLibrary, Library } from "./screens/library.js";
+import { placeholderBookCover } from "./bookApi.js";
 
 // Get DOM elements
 let dashboard = document.getElementById("dashboard-screen");
@@ -16,46 +17,99 @@ let state = {
   previousScreen: "discover",
 };
 
+document.addEventListener(
+  "error",
+  (event) => {
+    const image = event.target;
+    if (
+      image instanceof HTMLImageElement &&
+      image.classList.contains("book-cover-image")
+    ) {
+      image.classList.remove("book-cover-image");
+      image.src = placeholderBookCover;
+    }
+  },
+  true,
+);
+
 function showDiscover() {
   state.currentScreen = "discover";
+  setActiveNavigation("discover");
   contentArea.innerHTML = Discover();
   initializeDiscover();
 }
 
 function showLibrary() {
   state.currentScreen = "library";
+  setActiveNavigation("library");
   contentArea.innerHTML = Library();
   initializeLibrary();
 }
 
-function showBookDetail(bookId) {
-  state.previousScreen = state.currentScreen;
-  state.currentScreen = "book-detail";
-  contentArea.innerHTML = BookDetail(bookId);
+function showDashboard() {
+  state.currentScreen = "dashboard";
+  setActiveNavigation("dashboard");
+  contentArea.innerHTML = Dashboard();
+  initializeDashboard();
+}
 
-  initializeBookDetail(bookId, () => {
-    if (state.previousScreen === "library") {
-      showLibrary();
+function setActiveNavigation(screen) {
+  [dashboard, discover, library].forEach((link) => {
+    const isActive = link.id === `${screen}-screen`;
+    link.classList.toggle("active-nav", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
     } else {
-      showDiscover();
+      link.removeAttribute("aria-current");
     }
   });
 }
 
+function showBookDetail(bookOrId, openReflection = false) {
+  state.previousScreen = state.currentScreen;
+  state.currentScreen = "book-detail";
+  contentArea.innerHTML = BookDetail(bookOrId);
+
+  initializeBookDetail(bookOrId, () => {
+    if (state.previousScreen === "library") {
+      showLibrary();
+    } else if (state.previousScreen === "dashboard") {
+      showDashboard();
+    } else {
+      showDiscover();
+    }
+  }, openReflection);
+}
+
 document.addEventListener("open-book-detail", (event) => {
-  showBookDetail(event.detail.bookId);
+  showBookDetail(
+    event.detail.book || event.detail.bookId,
+    event.detail.openReflection,
+  );
 });
 
-dashboard.addEventListener("click", () => {
-  state.currentScreen = "dashboard";
-  contentArea.innerHTML = Dashboard();
+document.addEventListener("navigate-screen", (event) => {
+  if (event.detail.screen === "library") {
+    showLibrary();
+  } else if (event.detail.screen === "dashboard") {
+    showDashboard();
+  } else {
+    showDiscover();
+  }
 });
 
-discover.addEventListener("click", () => {
+dashboard.addEventListener("click", (event) => {
+  event.preventDefault();
+  showDashboard();
+});
+
+discover.addEventListener("click", (event) => {
+  event.preventDefault();
   showDiscover();
 });
 
-library.addEventListener("click", () => {
+library.addEventListener("click", (event) => {
+  event.preventDefault();
   showLibrary();
 });
 
