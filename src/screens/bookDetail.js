@@ -1,5 +1,8 @@
 import { getSavedBooks, setSavedBooks } from "../bookStorage.js";
-import { getBookReflections } from "../reflectionStorage.js";
+import {
+  getBookReflections,
+  saveBookReflection,
+} from "../reflectionStorage.js";
 import { sampleBooks } from "./discover.js";
 
 const readingStatuses = ["To Be Read", "Reading", "Completed"];
